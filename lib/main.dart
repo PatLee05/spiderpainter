@@ -9,12 +9,31 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
+        body: SpiderWebber(
+          child: Center(
+            child: Text('Hello World!'),
+          ),
         ),
       ),
     );
+  }
+}
+
+class SpiderWebber extends StatelessWidget {
+  const SpiderWebber({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: SpiderPainter(),
+      child: child,
+    );
+  }
+  
+  SpiderPainter() {
+    
   }
 }
